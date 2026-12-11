@@ -172,7 +172,7 @@
                 由「聽得明泰劇」進化到「睇得明泰文 + 流利對話」
               </h1>
               <p class="text-emerald-50 text-xs sm:text-sm mt-1">
-                設定：每日 <strong>10 分鐘</strong>（約 2 關）｜目標：<strong>日常對話</strong>｜拼音：<strong>漸進式淡出</strong>
+                路線：<strong>先詳細學拼音 (Unit 0A–0C) → 再入對話實戰 (Unit 1–5)</strong>｜每日 <strong>10 分鐘</strong>｜拼音：<strong>漸進式淡出</strong>
               </p>
             </div>
           </div>
@@ -212,7 +212,7 @@
             <p class="text-xs sm:text-sm text-indigo-100 mt-0.5">揀一個聲母（輔音）同一個韻母（元音），睇下點樣砌出泰文音節兼即刻聽發音！</p>
           </div>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center bg-white/10 rounded-2xl p-4">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-center bg-white/10 rounded-2xl p-4">
           <div>
             <div class="text-xs font-bold text-indigo-100 mb-2">1. 揀輔音（聲母）</div>
             <div id="blenderConsonants" class="flex flex-wrap gap-1.5"></div>
@@ -220,6 +220,11 @@
           <div>
             <div class="text-xs font-bold text-indigo-100 mb-2">2. 揀元音（韻母）</div>
             <div id="blenderVowels" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <div>
+            <div class="text-xs font-bold text-indigo-100 mb-2">3. 揀聲調 / 尾音</div>
+            <div id="blenderTones" class="flex flex-wrap gap-1.5 mb-2"></div>
+            <div id="blenderFinals" class="flex flex-wrap gap-1.5"></div>
           </div>
           <div class="bg-white text-slate-900 rounded-2xl p-4 text-center space-y-2 shadow">
             <div class="text-xs font-bold text-slate-400">拼讀結果</div>
@@ -291,7 +296,7 @@
     <section id="tab-curriculum" class="hidden space-y-6">
       <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-5">
         <div>
-          <h2 class="text-xl font-extrabold text-slate-900">📋 專屬泰文課程大綱（6 大單元 × 19 課（含拼音基礎））</h2>
+          <h2 class="text-xl font-extrabold text-slate-900">📋 專屬泰文課程大綱（10 大單元 × 31 課（約 155 分鐘完整課程：先拼音 → 後對話））</h2>
           <p class="text-sm text-slate-600 mt-1">
             針對「已有少量泰劇聽說基礎、零閱讀能力」設計，用 <strong>漸進式羅馬拼音淡出法</strong> 幫你擺脫拼音依賴，同時提升對話流暢度。
           </p>
@@ -369,26 +374,67 @@
     // =========================================================================
     const UNITS = [
       {
-        id: 'u0',
-        number: 0,
-        title: 'Unit 0 · 泰文拼音基礎課程（元音擺位、送氣音、尾音與聲調）',
-        subtitle: '專為「識聽唔識睇」設計！用 4 堂 5 分鐘微課堂打通泰文拼讀規則。',
-        romanLevel: '100% 顯示羅馬拼音（拼音基礎）',
+        id: 'u0a',
+        number: '0A',
+        title: 'Unit 0A · 泰文拼音第一步：中輔音與基本長元音',
+        subtitle: '先唔好背晒 44 個字母！掌握最穩陣嘅 7 個中輔音＋元音擺位，即刻拼到第一批泰文字。',
+        romanLevel: '100% 顯示羅馬拼音（拼音基礎 1/3）',
         romanRule: 'full',
         color: 'indigo',
         lessons: [
           {
             id: 'u0_l1',
-            title: '0.1 泰文點拼字？元音擺位',
+            title: '0.1 核心中輔音 7 字（ก จ ด ต บ ป อ）',
             estMinutes: 5,
-            focus: 'กา (右) / ดี (上) / ดู (下) / ไป (左)',
+            focus: 'ก(g) จ(j) ด(d) ต(t) บ(b) ป(p) อ(o)',
             questions: [
               {
                 type: 'listen_match',
-                prompt: '泰文元音可以放喺輔音上、下、左、右！聽音揀出「กา」(gaa)：',
+                prompt: '中輔音係泰文聲調最規律嘅一組！聽音揀出「ก」(g 音，似廣東話「哥」聲母唔噴氣)：',
+                thai: 'ก',
+                roman: 'g (กอ ไก่)',
+                meaning: 'g 音（不送氣，無圓頭）',
+                options: [
+                  { thai: 'ก', roman: 'g' },
+                  { thai: 'จ', roman: 'j' },
+                  { thai: 'ด', roman: 'd' },
+                  { thai: 'บ', roman: 'b' }
+                ],
+                answer: 'ก',
+                tip: 'ก 係唯一常見「無圓圈頭」嘅中輔音，形狀似雞嘴向左，極易認！'
+              },
+              {
+                type: 'read_meaning',
+                prompt: '「ด」同「ต」好似樣，點樣一眼分開？',
+                thai: 'ด / ต',
+                roman: 'd / t',
+                options: ['ด 頂部圓滑讀 d；ต 頂部有個小凹位讀 t', 'ด 讀 t；ต 讀 d', '兩個讀音完全一樣', 'ด 放左邊；ต 放右邊'],
+                answer: 'ด 頂部圓滑讀 d；ต 頂部有個小凹位讀 t',
+                tip: '記住：ดี (dii 好) 用圓頭 ด；ติดตาม (tìt-taam 追看) 用凹頂 ต！'
+              },
+              {
+                type: 'read_meaning',
+                prompt: '「บ」同「ป」都係方形杯，點分讀音？',
+                thai: 'บ / ป',
+                roman: 'b / p',
+                options: ['บ 平口讀 b；ป 右邊伸長條尾讀 p（不送氣）', 'บ 讀 p；ป 讀 b', 'บ 讀 m；ป 讀 n', '兩個都係尾音'],
+                answer: 'บ 平口讀 b；ป 右邊伸長條尾讀 p（不送氣）',
+                tip: 'สบายดี (sà-baai-dii) 用 บ (b)；เป็นไง (pen ngai) 同 ไป (pai) 用長尾 ป (p)！'
+              }
+            ]
+          },
+          {
+            id: 'u0_l2',
+            title: '0.2 元音擺位大公開（上/下/左/右）',
+            estMinutes: 5,
+            focus: '-า(右) · -ี(上) · -ู(下) · เ- ไ- โ-(左)',
+            questions: [
+              {
+                type: 'listen_match',
+                prompt: '泰文元音可以放喺輔音四個方位！聽音揀出「กา」(gaa，-า 放右邊)：',
                 thai: 'กา',
                 roman: 'gaa',
-                meaning: '烏鴉 / 音節 gaa（元音 -า 放右邊）',
+                meaning: '音節 gaa（-า 放右邊）',
                 options: [
                   { thai: 'กา', roman: 'gaa' },
                   { thai: 'กี', roman: 'gii' },
@@ -396,55 +442,121 @@
                   { thai: 'เก', roman: 'gee' }
                 ],
                 answer: 'กา',
-                tip: '-า 係長音 aa，永遠放喺輔音右邊，例如 มา (maa 嚟)、ชา (chaa 茶)。'
+                tip: '-า 係長音 aa，永遠放輔音右邊，例如 มา (maa)、ชา (chaa)。'
               },
               {
                 type: 'read_meaning',
-                prompt: '睇下元音擺位：「ไป」(pai 去) 嘅元音 ไ- 放喺邊度？',
+                prompt: '「ไป」(pai 去) 嘅元音 ไ- 寫喺左邊，拼讀順序係點？',
                 thai: 'ไป',
                 roman: 'pai',
-                options: ['放喺輔音 ป 嘅左邊，但讀音先讀 ป 再讀 ai', '放喺輔音右邊', '放喺輔音頭頂', '放喺輔音下面'],
-                answer: '放喺輔音 ป 嘅左邊，但讀音先讀 ป 再讀 ai',
-                tip: 'เ-、แ-、โ-、ไ-、ใ- 呢幾個元音寫喺左邊，但拼讀時永遠「先讀輔音、後讀元音」！'
+                options: ['先讀輔音 ป (p)，後讀元音 ไ- (ai) → pai', '先讀 ai 後讀 p', '只讀 ai 唔讀 p', '讀成 baa'],
+                answer: '先讀輔音 ป (p)，後讀元音 ไ- (ai) → pai',
+                tip: '黃金法則：寫喺左邊嘅 เ- แ- โ- ไ- ใ-，發音永遠係「輔音在前、元音在後」！'
               },
               {
                 type: 'listen_match',
-                prompt: '聽一聽「ดี」(dii 好)，元音 -ี 放喺輔音頭頂：',
-                thai: 'ดี',
-                roman: 'dii',
-                meaning: '好（元音 -ี 放頭頂）',
+                prompt: '聽一聽「ดี」(dii 好，-ี 放頭頂) 同「ดู」(duu 睇，-ู 放下面)：',
+                thai: 'ดู',
+                roman: 'duu',
+                meaning: '睇 / 觀看（-ู 放下面）',
                 options: [
-                  { thai: 'ดี', roman: 'dii' },
                   { thai: 'ดู', roman: 'duu' },
+                  { thai: 'ดี', roman: 'dii' },
                   { thai: 'ดา', roman: 'daa' },
                   { thai: 'ใด', roman: 'dai' }
                 ],
-                answer: 'ดี',
-                tip: '頭頂嘅 -ี 讀長音 ii；下面嘅 -ู 讀長音 uu（ดู duu = 睇）。'
-              },
-              {
-                type: 'tile_build',
-                prompt: '拼出「去睇」(pai duu)：',
-                meaning: '去睇',
-                tiles: ['ไป', 'ดู', 'มา', 'ดี'],
-                answerTiles: ['ไป', 'ดู'],
-                roman: 'pai duu',
-                tip: 'ไป (pai 去) + ดู (duu 睇) = 去睇！兩個都係泰劇最高頻單字。'
+                answer: 'ดู',
+                tip: '-ี 放頭頂讀 ii；-ู 放下面讀 uu（ดูซีรีส์ = 睇泰劇！）。'
               }
             ]
           },
           {
-            id: 'u0_l2',
-            title: '0.2 不送氣 vs 送氣音',
+            id: 'u0_l3',
+            title: '0.3 中輔音＋長元音連讀實戰',
             estMinutes: 5,
-            focus: 'ก/ข (g/kh) · ป/พ (p/ph) · ต/ท (t/th)',
+            focus: 'กาแฟ / ไปดู / โต / ตา / อา',
+            questions: [
+              {
+                type: 'tile_build',
+                prompt: '拼讀出呢句常用短語：「ไปดู」(pai duu 去睇)',
+                meaning: '去睇',
+                tiles: ['ไป', 'ดู', 'ดี', 'กา'],
+                answerTiles: ['ไป', 'ดู'],
+                roman: 'pai duu',
+                tip: '你已經可以唔靠拼音直接讀出 ไป (pai) 同 ดู (duu) 喇！'
+              },
+              {
+                type: 'listen_match',
+                prompt: '聽一聽「กาแฟ」(gaa-fae 咖啡)，認出兩個左置/右置元音組合：',
+                thai: 'กาแฟ',
+                roman: 'gaa-fae',
+                meaning: '咖啡',
+                options: [
+                  { thai: 'กาแฟ', roman: 'gaa-fae' },
+                  { thai: 'ชาไทย', roman: 'chaa-thai' },
+                  { thai: 'ไปดู', roman: 'pai duu' },
+                  { thai: 'สบายดี', roman: 'sà-baai-dii' }
+                ],
+                answer: 'กาแฟ',
+                tip: 'ก+า = gaa；แ+ฟ = fae（แ- 兩條直豎放左邊係 ae 音）。'
+              }
+            ]
+          },
+          {
+            id: 'u0_l3b',
+            title: '0.3B 低輔音高頻 8 字（ม น ล ร ว ย ค พ）',
+            estMinutes: 5,
+            focus: 'ม(m) น(n) ล(l) ร(r) ว(w) ย(y) ค(kh) พ(ph)',
             questions: [
               {
                 type: 'listen_match',
-                prompt: '廣東話人最易分！ก 係唔噴氣嘅 g，ข/ค 係噴氣嘅 kh。聽音揀「ขา」(khaa 腳)：',
+                prompt: '呢幾個低輔音喺泰劇出現率極高！聽音揀「มาก」(mâak 好多/非常)：',
+                thai: 'มาก',
+                roman: 'mâak',
+                meaning: '非常 / 好多',
+                options: [
+                  { thai: 'มาก', roman: 'mâak' },
+                  { thai: 'มา', roman: 'maa' },
+                  { thai: 'น่ารัก', roman: 'nâa-rák' },
+                  { thai: 'เวลา', roman: 'wee-laa' }
+                ],
+                answer: 'มาก',
+                tip: 'ม (m) + า (aa) + ก (-k 尾音) = mâak！'
+              },
+              {
+                type: 'read_meaning',
+                prompt: '「เวลา」(wee-laa 時間) 入面 ว 同 ล 分別讀咩音？',
+                thai: 'เวลา',
+                roman: 'wee-laa',
+                options: ['ว 讀 w，ล 讀 l', 'ว 讀 y，ล 讀 r', 'ว 讀 m，ล 讀 n', '兩個都係尾音'],
+                answer: 'ว 讀 w，ล 讀 l',
+                tip: 'ว 形狀似個「C」字開口向左；ล 似無尾巴嘅 ส！'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'u0b',
+        number: '0B',
+        title: 'Unit 0B · 泰文拼音第二步：送氣音、高低輔音與前引字',
+        subtitle: '用廣東話「噴氣 vs 唔噴氣」分清最易撈亂嘅泰文字母，順便解鎖 ห นำ！',
+        romanLevel: '100% 顯示羅馬拼音（拼音基礎 2/3）',
+        romanRule: 'full',
+        color: 'indigo',
+        lessons: [
+          {
+            id: 'u0_l4',
+            title: '0.4 不送氣 vs 送氣音（廣東話秒分）',
+            estMinutes: 5,
+            focus: 'ก/ข-ค (g/kh) · ป/พ-ผ (p/ph) · ต/ท-ถ (t/th)',
+            questions: [
+              {
+                type: 'listen_match',
+                prompt: 'ก 唔噴氣 (g)，ข/ค 要噴氣 (kh)。聽音揀出「ขา」(khǎa 腳)：',
                 thai: 'ขา',
                 roman: 'khǎa',
-                meaning: '腳（送氣音 kh）',
+                meaning: '腳（送氣 kh）',
                 options: [
                   { thai: 'ขา', roman: 'khǎa' },
                   { thai: 'กา', roman: 'gaa' },
@@ -452,46 +564,185 @@
                   { thai: 'ปา', roman: 'paa' }
                 ],
                 answer: 'ขา',
-                tip: 'ก 讀似廣東話「哥」聲母（唔噴氣），ข/ค 讀似「科/卡」聲母（要噴氣）。'
+                tip: '廣東話「哥」聲母 = ก (g)；廣東話「科/卡」聲母 = ข/ค (kh)！'
               },
               {
                 type: 'read_meaning',
-                prompt: 'ป (p) 同 พ (ph) 點分？',
+                prompt: '點分 ป (p) 同 พ (ph)？',
                 thai: 'ไป / พี่',
                 roman: 'pai / phîi',
-                options: ['ป 唔噴氣（似「波/比」）；พ 要噴氣（似「批」）', '兩個讀音完全一樣', 'ป 要噴氣；พ 唔噴氣', '两个都讀 b 音'],
+                options: ['ป 唔噴氣（似「波/比」）；พ 要噴氣（似「批」）', '兩個都噴氣', '兩個都唔噴氣', 'พ 讀 f 音'],
                 answer: 'ป 唔噴氣（似「波/比」）；พ 要噴氣（似「批」）',
-                tip: '記住 ไป (pai 去) 唔噴氣；พี่ (phîi 哥哥/姐姐) 要噴氣！'
+                tip: '泰劇叫「哥哥/姐姐」做 พี่ (phîi)，開頭要明顯噴氣！'
               },
               {
                 type: 'listen_match',
-                prompt: '聽下「ตา」(taa 眼/公公，唔噴氣 t) 同「ชา」(chaa 茶)：',
+                prompt: '聽下「ตา」(taa 眼/公公，唔噴氣 t) 同「ทา」(thaa 塗抹，噴氣 th)：',
                 thai: 'ตา',
                 roman: 'taa',
                 meaning: '眼睛 / 外公（不送氣 t）',
                 options: [
                   { thai: 'ตา', roman: 'taa' },
-                  { thai: 'ชา', roman: 'chaa' },
                   { thai: 'ทา', roman: 'thaa' },
+                  { thai: 'ชา', roman: 'chaa' },
                   { thai: 'มา', roman: 'maa' }
                 ],
                 answer: 'ตา',
-                tip: 'ต 係不送氣 t（似廣東話「打」無咁重 d 嘅 t），ท/ถ 先係噴氣 th。'
+                tip: 'ต 唔噴氣；ท 同 ถ 先係噴氣 th（例如 ถูก thûuk 啱/平、ถึง thǔeng 到達）。'
               }
             ]
           },
           {
-            id: 'u0_l3',
-            title: '0.3 泰文收音尾音（似廣東話！）',
+            id: 'u0_l5',
+            title: '0.5 高頻高輔音與低輔音',
             estMinutes: 5,
-            focus: '尾音 -ก(-k) -ด(-t) -บ(-p) -ง -น -ม',
+            focus: 'ข ส ห (高) · ค ช ท น พ ม ย ร ล ว (低)',
+            questions: [
+              {
+                type: 'read_meaning',
+                prompt: '泰劇對白成日見呢 4 個低輔音：ม (m)、น (n)、ล (l)、ร (r)。「มา」(maa) 係邊個意思？',
+                thai: 'มา',
+                roman: 'maa',
+                options: ['嚟 / 來', '去', '食', '睇'],
+                answer: '嚟 / 來',
+                tip: 'ม 左下角有個小圈向右轉，記住 ม = m（มา maa 嚟，มาก mâak 好多）。'
+              },
+              {
+                type: 'listen_match',
+                prompt: '聽音揀出「สวย」(sǔai 靚/漂亮，高輔音 ส 開頭)：',
+                thai: 'สวย',
+                roman: 'sǔai',
+                meaning: '靚 / 漂亮',
+                options: [
+                  { thai: 'สวย', roman: 'sǔai' },
+                  { thai: 'หล่อ', roman: 'lòo' },
+                  { thai: 'น่ารัก', roman: 'nâa-rák' },
+                  { thai: 'สนุก', roman: 'sà-nùk' }
+                ],
+                answer: 'สวย',
+                tip: '高輔音無任何聲調符號時，本身就會自帶「第 5 聲上揚調」，所以 สวย 讀 sǔai！'
+              }
+            ]
+          },
+          {
+            id: 'u0_l6',
+            title: '0.6 神奇前引字 ห นำ（唔發音但改聲調！）',
+            estMinutes: 5,
+            focus: 'หล่อ / หวาน / ใหม่ / หมา / ไหม',
+            questions: [
+              {
+                type: 'read_meaning',
+                prompt: '點解「หล่อ」(lòo 靚仔) 同「หวาน」(wǎan 甜) 最前面都有個「ห」字，但讀音無 h 音？',
+                thai: 'หล่อ / หวาน',
+                roman: 'lòo / wǎan',
+                options: ['ห 做「前引字」時唔發音，作用係將後面低輔音變做高輔音聲調', 'ห 係錯別字', '要讀成 hòo', '代表複數'],
+                answer: 'ห 做「前引字」時唔發音，作用係將後面低輔音變做高輔音聲調',
+                tip: '超常見「ห นำ」字：หล่อ (靚仔)、หวาน (甜)、ใหม่ (新)、หมา (狗)、ไหม (嗎？)！'
+              },
+              {
+                type: 'listen_match',
+                prompt: '聽音揀出「ใหม่」(mài 新，มี ห นำ 令 ม 變低調)：',
+                thai: 'ใหม่',
+                roman: 'mài',
+                meaning: '新（ห นำ + ม + ่）',
+                options: [
+                  { thai: 'ใหม่', roman: 'mài (新)' },
+                  { thai: 'ไหม', roman: 'mǎi (嗎？)' },
+                  { thai: 'ไม่', roman: 'mâi (唔)' },
+                  { thai: 'มา', roman: 'maa (嚟)' }
+                ],
+                answer: 'ใหม่',
+                tip: '用 🐢 慢速聽下 ใหม่ (mài 新) 同 ไหม (mǎi 嗎？) 嘅聲調分別！'
+              }
+            ]
+          },
+          {
+            id: 'u0_l6b',
+            title: '0.6B 複合聲母與不發音符號 ์',
+            estMinutes: 5,
+            focus: 'กร / คร / ปล / ทร(s) · การันต์(์)',
+            questions: [
+              {
+                type: 'read_meaning',
+                prompt: '見到字尾上面有個「์」(การันต์)，例如 ซีรีส์ (sii-rîi 劇集)、เบอร์ (boe 電話號碼)，代表咩？',
+                thai: 'ซีรีส์',
+                roman: 'sii-rîi',
+                options: ['該字母不發音（常見於外來詞）', '要重讀兩次', '變成第 5 聲調', '代表尾音 -k'],
+                answer: '該字母不發音（常見於外來詞）',
+                tip: '外來詞超常見 ์！見到 ส์ 喺 ซีรีส์ 尾就直接唔使讀出嚟！'
+              },
+              {
+                type: 'listen_match',
+                prompt: '「ครับ」(khráp) 開頭 ค+ร 係複合聲母，讀 khr（唔係 kha-rá）。聽音揀出：',
+                thai: 'ครับ',
+                roman: 'khráp',
+                meaning: '男生禮貌句尾',
+                options: [
+                  { thai: 'ครับ', roman: 'khráp' },
+                  { thai: 'ค่ะ', roman: 'khâ' },
+                  { thai: 'ใคร', roman: 'khrai' },
+                  { thai: 'ครู', roman: 'khruu' }
+                ],
+                answer: 'ครับ',
+                tip: '常見複合聲母：ค+ร (khr)、ก+ร (gr)、ป+ล (pl)，兩個聲母一齊連讀！'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'u0c',
+        number: '0C',
+        title: 'Unit 0C · 泰文拼音第三步：短元音、尾音收音與 5 大聲調',
+        subtitle: '學埋短元音、似廣東話入聲嘅 8 大尾音，以及 4 個聲調符號，正式解鎖無拼音閱讀！',
+        romanLevel: '100% → 70%（拼音過渡測驗）',
+        romanRule: 'full',
+        color: 'indigo',
+        lessons: [
+          {
+            id: 'u0_l7',
+            title: '0.7 常用短元音與複合元音',
+            estMinutes: 5,
+            focus: '-ั- (a) · -ิ (i) · -ุ (u) · เ-ีย (ia)',
+            questions: [
+              {
+                type: 'read_meaning',
+                prompt: '見到頭頂有個「ั」(ไม้หันอากาศ) 例如 รัก (rák)、กัน (gan)，佢代表咩音？',
+                thai: 'รัก / กัน',
+                roman: 'rák / gan',
+                options: ['短音 a（有尾音時 -ะ 變成頭頂 ั）', '長音 aa', '音節 ii', '聲調符號'],
+                answer: '短音 a（有尾音時 -ะ 變成頭頂 ั）',
+                tip: '好多高頻詞都有 ั：รัก (愛)、กัน (一齊)、ยัง (仲未)、ครับ (男尾音)！'
+              },
+              {
+                type: 'listen_match',
+                prompt: '聽一聽「เรียน」(rian 學習)，認住 เ-ีย (ia) 呢個複合元音：',
+                thai: 'เรียน',
+                roman: 'rian',
+                meaning: '學習 / 讀書',
+                options: [
+                  { thai: 'เรียน', roman: 'rian' },
+                  { thai: 'รัก', roman: 'rák' },
+                  { thai: 'กิน', roman: 'gin' },
+                  { thai: 'ดู', roman: 'duu' }
+                ],
+                answer: 'เรียน',
+                tip: 'เ-ีย 夾住中間個輔音（ร）讀 ia，加尾音 น (-n) 就係 rian！'
+              }
+            ]
+          },
+          {
+            id: 'u0_l8',
+            title: '0.8 8 大尾音收音（廣東話人最著數！）',
+            estMinutes: 5,
+            focus: '入聲 -ก(-k) -ด(-t) -บ(-p) · 鼻音 -ง -น -ม',
             questions: [
               {
                 type: 'listen_match',
-                prompt: '泰文尾音同廣東話入聲一樣收得實！聽「รัก」(rák 愛，尾音 -k)：',
+                prompt: '泰文尾音同廣東話入聲一模一樣！聽「รัก」(rák 愛，尾音 -k)：',
                 thai: 'รัก',
                 roman: 'rák',
-                meaning: '愛（尾音 ก 收 -k 音）',
+                meaning: '愛（尾音 ก 收 -k）',
                 options: [
                   { thai: 'รัก', roman: 'rák' },
                   { thai: 'รัน', roman: 'ran' },
@@ -499,40 +750,31 @@
                   { thai: 'รัง', roman: 'rang' }
                 ],
                 answer: 'รัก',
-                tip: '符號 ั 喺頂代表短音 a，加上尾音 ก (-k) 就係 รัก (rák)！'
+                tip: 'ก 放尾音收 -k；ด/ต/ส/จ 放尾音統一收 -t；บ/ป/พ 放尾音統一收 -p！'
               },
               {
                 type: 'read_meaning',
-                prompt: '點解「สวัสดี」中間嘅 ส 唔係讀 s，而係收 -t 音 (sà-wàt-dii)？',
-                thai: 'สวัสดี',
-                roman: 'sà-wàt-dii',
-                options: ['因為 ส 做尾音時統一收 -t 音（似廣東話入聲 -t）', '因為佢係默音', '因為後面有 ด', '隨機讀法'],
-                answer: '因為 ส 做尾音時統一收 -t 音（似廣東話入聲 -t）',
-                tip: '泰文所有尾音只有 8 組收音：-k, -t, -p, -ng, -n, -m, -y, -w，同廣東話極似！'
-              },
-              {
-                type: 'read_meaning',
-                prompt: '「ชอบ」(chôop 鍾意) 結尾嘅 บ 收咩音？',
-                thai: 'ชอบ',
-                roman: 'chôop',
-                options: ['-p 閉口音（似廣東話「合/十」尾音）', '-k 音', '-n 音', '-m 音'],
-                answer: '-p 閉口音（似廣東話「合/十」尾音）',
-                tip: 'บ/ป/พ 做尾音統一收 -p（雙唇合埋唔噴氣）。'
+                prompt: '「ขอบคุณ」(khòp-khun 多謝) 入面 บ 同 ณ 放喺字尾分別收咩音？',
+                thai: 'ขอบคุณ',
+                roman: 'khòp-khun',
+                options: ['บ 收 -p，ณ 收 -n', 'บ 收 -b，ณ 收 -ng', '兩個都唔發音', 'บ 收 -k，ณ 收 -m'],
+                answer: 'บ 收 -p，ณ 收 -n',
+                tip: '記住呢 8 組尾音，9 成泰文單字嘅收音你都即刻讀得準！'
               }
             ]
           },
           {
-            id: 'u0_l4',
-            title: '0.4 泰文 5 大聲調實戰',
+            id: 'u0_l9',
+            title: '0.9 5 大聲調 & 4 個聲調符號',
             estMinutes: 5,
-            focus: '中平 / 低 / 跌(้) / 高 / 升(๋)',
+            focus: '่ ้ ๊ ๋ · มา/ม้า/หมา · ไม่/ไหม',
             questions: [
               {
                 type: 'listen_match',
-                prompt: '泰劇成日聽到「ไม่」(mâi 唔/不) 同「ไหม」(mǎi 嗎？)。聽音揀「ไหม」(升調)：',
+                prompt: '聽清楚「ไม่」(mâi 跌調) vs「ไหม」(mǎi 升調)：揀出升調「ไหม」：',
                 thai: 'ไหม',
                 roman: 'mǎi',
-                meaning: '嗎？（疑問詞，上揚升調）',
+                meaning: '嗎？（疑問詞，上揚調）',
                 options: [
                   { thai: 'ไหม', roman: 'mǎi (嗎？)' },
                   { thai: 'ไม่', roman: 'mâi (唔/不)' },
@@ -540,14 +782,14 @@
                   { thai: 'ใหม่', roman: 'mài (新)' }
                 ],
                 answer: 'ไหม',
-                tip: '用 🐢 慢速聽下：ไม่ (mâi) 由高向下跌；ไหม (mǎi) 由低向上揚！'
+                tip: '用 🐢 慢速對比 ไม่ (向落跌) 同 ไหม (向上揚)！'
               },
               {
                 type: 'listen_match',
-                prompt: '聽清楚！「มา」(maa 嚟，平調) vs「ม้า」(máa 馬，高調)：',
+                prompt: '經典泰文聲調挑戰：聽出「ม้า」(máa 馬，高調)：',
                 thai: 'ม้า',
                 roman: 'máa',
-                meaning: '馬（高調，有 ้ 符號）',
+                meaning: '馬（高調，低輔音 ม + ้）',
                 options: [
                   { thai: 'ม้า', roman: 'máa (馬)' },
                   { thai: 'มา', roman: 'maa (嚟)' },
@@ -555,7 +797,71 @@
                   { thai: 'แม่', roman: 'mâe (媽媽)' }
                 ],
                 answer: 'ม้า',
-                tip: '低輔音 ม 加 ้ (ไม้โท) 會讀第 4 聲高調，記住「嚟 มา、馬 ม้า、狗 หมา」經典三連音！'
+                tip: '嚟 มา (平)、馬 ม้า (高)、狗 หมา (升) — 記住呢三個就分清中/高/升調！'
+              }
+            ]
+          },
+          {
+            id: 'u0_l10',
+            title: '0.10 拼音畢業試：無拼音直讀泰劇詞！',
+            estMinutes: 5,
+            focus: '綜合拼讀 สวัสดี / คิดถึง / ไม่เป็นไร / สนุก',
+            questions: [
+              {
+                type: 'listen_match',
+                prompt: '畢業挑戰！唔睇羅馬拼音，聽音揀出「คิดถึง」(khít-thǔeng 好掛住)：',
+                thai: 'คิดถึง',
+                roman: 'khít-thǔeng',
+                meaning: '好掛住',
+                options: [
+                  { thai: 'คิดถึง', roman: 'khít-thǔeng' },
+                  { thai: 'เข้าใจ', roman: 'khâo-jai' },
+                  { thai: 'ขอบคุณ', roman: 'khòp-khun' },
+                  { thai: 'ขอโทษ', roman: 'khǒo-thôot' }
+                ],
+                answer: 'คิดถึง',
+                tip: 'ค+ิ+ด = khít；ถ+ึ+ง = thǔeng！你已經成功打通泰文拼音，可以正式進入 Unit 1 對話實戰！'
+              },
+              {
+                type: 'read_meaning',
+                prompt: '憑拼音規則直接讀出呢個字：「สนุก」(ส-น-ุ-ก)，係咩意思？',
+                thai: 'สนุก',
+                roman: 'sà-nùk',
+                options: ['好玩 / 好睇', '好辣', '好貴', '好遠'],
+                answer: '好玩 / 好睇',
+                tip: 'ส (sà) + นุ (nu) + ก (-k) = sà-nùk！恭喜完成全套拼音基礎課！'
+              }
+            ]
+          },
+          {
+            id: 'u0_l11',
+            title: '0.11 實戰拼讀：曼谷 BTS 站名與街牌',
+            estMinutes: 5,
+            focus: 'สยาม / อโศก / ทองหล่อ / ชิดลม',
+            questions: [
+              {
+                type: 'listen_match',
+                prompt: '用你學識嘅拼音規則，聽音揀出曼谷市中心「สยาม」(Siam)：',
+                thai: 'สยาม',
+                roman: 'sà-yǎam',
+                meaning: 'Siam 暹羅站',
+                options: [
+                  { thai: 'สยาม', roman: 'sà-yǎam' },
+                  { thai: 'อโศก', roman: 'à-sòok' },
+                  { thai: 'ทองหล่อ', roman: 'thoong-lòo' },
+                  { thai: 'ชิดลม', roman: 'chít-lom' }
+                ],
+                answer: 'สยาม',
+                tip: 'ส (sà) + ยาม (yǎam) = สยาม！去曼谷搭 BTS 即刻睇得明站牌！'
+              },
+              {
+                type: 'read_meaning',
+                prompt: '呢個 BTS 站名「ทองหล่อ」有 ห นำ 喺 หล่อ 前面，點讀？',
+                thai: 'ทองหล่อ',
+                roman: 'thoong-lòo',
+                options: ['Thong Lo (東羅站)', 'Asok (阿索克站)', 'Chit Lom (奇隆站)', 'Phrom Phong (澎蓬站)'],
+                answer: 'Thong Lo (東羅站)',
+                tip: 'ท+อ+ง (thoong) + หล่อ (lòo) = Thong Lo！'
               }
             ]
           }
@@ -1262,6 +1568,213 @@
                 ],
                 answer: 'เจอกัน',
                 tip: '恭喜！你已經可以唔靠羅馬拼音讀出整段泰文對話！'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'u6',
+        number: 6,
+        title: 'Unit 6 · 職場、生活與看醫生實用對話',
+        subtitle: '擴展日常話題：返工放工、網購收貨、睇醫生買藥，純泰文閱讀更上一層樓！',
+        romanLevel: '純泰文閱讀（緊急可按提示）',
+        romanRule: 'none',
+        color: 'teal',
+        lessons: [
+          {
+            id: 'u6_l1',
+            title: '返工放工與忙碌日常',
+            estMinutes: 5,
+            focus: 'ไปทำงาน / เลิกงาน / ยุ่งมาก / เหนื่อยจัง',
+            questions: [
+              {
+                type: 'listen_match',
+                prompt: '放工同朋友講「我放工喇！」，揀出正確泰文：',
+                thai: 'เลิกงานแล้ว',
+                roman: 'lôek ngaan láeo',
+                meaning: '放工喇',
+                options: [
+                  { thai: 'เลิกงานแล้ว', roman: 'lôek ngaan láeo' },
+                  { thai: 'ไปทำงาน', roman: 'pai tham-ngaan' },
+                  { thai: 'ยุ่งมากเลย', roman: 'yûng mâak loei' },
+                  { thai: 'เหนื่อยจัง', roman: 'nùeai jang' }
+                ],
+                answer: 'เลิกงานแล้ว',
+                tip: 'งาน (ngaan) = 工作，เลิก (lôek) = 結束/放工。'
+              },
+              {
+                type: 'read_meaning',
+                prompt: '劇集主角成日嘆氣講呢句：',
+                thai: 'เหนื่อยจังเลย',
+                roman: 'nùeai jang loei',
+                options: ['真係好攰呀！', '真係好開心！', '真係好肚餓！', '真係好貴！'],
+                answer: '真係好攰呀！',
+                tip: 'เหนื่อย (nùeai) = 攰/疲倦，係泰劇出現率極高嘅心情詞。'
+              }
+            ]
+          },
+          {
+            id: 'u6_l2',
+            title: '網購與收貨溝通',
+            estMinutes: 5,
+            focus: 'สั่งของ / ส่งถึงบ้าน / เก็บเงินปลายทาง',
+            questions: [
+              {
+                type: 'read_meaning',
+                prompt: '泰國網購或叫外賣常見選項：',
+                thai: 'เก็บเงินปลายทาง',
+                roman: 'kèp ngoen plaai-thaang',
+                options: ['貨到付款 (COD)', '信用卡付款', '免費送貨', '退貨退款'],
+                answer: '貨到付款 (COD)',
+                tip: 'เก็บเงิน (收錢) + ปลายทาง (終點/收貨處) = 貨到付款！'
+              },
+              {
+                type: 'dialogue_fill',
+                prompt: '外賣員打電話嚟問你喺邊：',
+                line1: 'A: มาส่งของครับ อยู่หน้าบ้านแล้ว (送貨到門口喇)',
+                line2Prefix: 'B: รอแป๊บนะครับ กำลัง ',
+                line2Suffix: ' ไป (等一陣，即刻出嚟！)',
+                options: [
+                  { thai: 'เดินออก', roman: 'doen òok' },
+                  { thai: 'นอนหลับ', roman: 'noon làp' },
+                  { thai: 'กินข้าว', roman: 'gin khâao' }
+                ],
+                answer: 'เดินออก',
+                tip: 'เดิน (行) + ออก (出) = 行出去！'
+              }
+            ]
+          },
+          {
+            id: 'u6_l3',
+            title: '唔舒服睇醫生',
+            estMinutes: 5,
+            focus: 'ไม่สบาย / ปวดหัว / มีไข้ / กินยา',
+            questions: [
+              {
+                type: 'listen_match',
+                prompt: '請假或者同朋友講「我唔舒服」，係邊句？',
+                thai: 'ไม่สบาย',
+                roman: 'mâi sà-baai',
+                meaning: '唔舒服 / 病咗',
+                options: [
+                  { thai: 'ไม่สบาย', roman: 'mâi sà-baai' },
+                  { thai: 'ปวดหัว', roman: 'pùat hǔa' },
+                  { thai: 'มีไข้', roman: 'mii khâi' },
+                  { thai: 'กินยาแล้ว', roman: 'gin yaa láeo' }
+                ],
+                answer: 'ไม่สบาย',
+                tip: 'สบายดี (好好) 加個 ไม่ 就變 ไม่สบาย (唔舒服)！'
+              },
+              {
+                type: 'read_meaning',
+                prompt: '去藥房買藥時講自己「頭痛」：',
+                thai: 'ปวดหัว',
+                roman: 'pùat hǔa',
+                options: ['頭痛', '肚痛', '發燒', '喉嚨痛'],
+                answer: '頭痛',
+                tip: 'ปวด (痛) + หัว (頭) = 頭痛；ปวดท้อง (pùat thóong) = 肚痛。'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'u7',
+        number: 7,
+        title: 'Unit 7 · 泰劇深度情境：浪漫告白與地道潮語',
+        subtitle: '終極進階：學齊泰劇浪漫台詞、酒店旅遊溝通及泰國年輕人最常用嘅 555 潮語！',
+        romanLevel: '沉浸模式（純泰文對話）',
+        romanRule: 'none',
+        color: 'rose',
+        lessons: [
+          {
+            id: 'u7_l1',
+            title: '泰劇浪漫台詞精選',
+            estMinutes: 5,
+            focus: 'ตกหลุมรัก / อยู่ข้างๆ นะ / มีแค่เธอ',
+            questions: [
+              {
+                type: 'listen_match',
+                prompt: '聽一聽泰劇名台詞「會一直陪喺你身邊㗎」（อยู่ข้างๆ นะ）：',
+                thai: 'อยู่ข้างๆ นะ',
+                roman: 'yùu khâang-khâang ná',
+                meaning: '會一直陪喺你身邊呀',
+                options: [
+                  { thai: 'อยู่ข้างๆ นะ', roman: 'yùu khâang-khâang ná' },
+                  { thai: 'ตกหลุมรัก', roman: 'tòk-lǔm-rák' },
+                  { thai: 'ดูแลตัวเองนะ', roman: 'duu-lae tua-eeng ná' },
+                  { thai: 'ฝันดีนะ', roman: 'fǎn-dii ná' }
+                ],
+                answer: 'อยู่ข้างๆ นะ',
+                tip: 'อยู่ (喺) + ข้างๆ (旁邊，重疊符號 ๆ 讀兩次) + นะ！'
+              },
+              {
+                type: 'read_meaning',
+                prompt: '臨睡前 Send Message 講晚安：',
+                thai: 'ฝันดีนะ',
+                roman: 'fǎn-dii ná',
+                options: ['發個好夢 / 晚安呀', '早安呀', '小心啲呀', '一路順風'],
+                answer: '發個好夢 / 晚安呀',
+                tip: 'ฝัน (夢) + ดี (好) = 好夢/晚安！'
+              }
+            ]
+          },
+          {
+            id: 'u7_l2',
+            title: '旅遊訂房與酒店 Check-in',
+            estMinutes: 5,
+            focus: 'จองห้องไว้แล้ว / เช็คอิน / ขอไวไฟ / ฝากกระเป๋า',
+            questions: [
+              {
+                type: 'tile_build',
+                prompt: '砌出 Check-in 必備句：「我訂咗房喇」',
+                meaning: '我訂咗房喇',
+                tiles: ['จองห้อง', 'ไว้', 'แล้ว', 'ครับ'],
+                answerTiles: ['จองห้อง', 'ไว้', 'แล้ว', 'ครับ'],
+                roman: 'joong hôong wái láeo khráp',
+                tip: 'จอง (預訂) + ห้อง (房) + ไว้แล้ว (已經留咗)。'
+              },
+              {
+                type: 'read_meaning',
+                prompt: '未到 Check-in 時間想喺酒店寄存行李：',
+                thai: 'ขอฝากกระเป๋าหน่อยครับ',
+                roman: 'khǒo fàak grà-pǎo nòi khráp',
+                options: ['唔該可唔可以寄存行李？', '唔該幫我叫的士', '請問 Wi-Fi 密碼係咩？', '想延遲退房'],
+                answer: '唔該可唔可以寄存行李？',
+                tip: 'ฝาก (寄存) + กระเป๋า (袋/行李) + หน่อย (少少/幫忙)。'
+              }
+            ]
+          },
+          {
+            id: 'u7_l3',
+            title: '曼谷年輕人潮語 & IG/X 縮寫',
+            estMinutes: 5,
+            focus: '555 / ปังมาก / เกรงใจ / สุดยอด',
+            questions: [
+              {
+                type: 'read_meaning',
+                prompt: '泰國人喺 IG / X 留言成日打「55555」，點解代表哈哈哈大笑？',
+                thai: '555 (ห้า ห้า ห้า)',
+                roman: 'hâa hâa hâa',
+                options: ['因為泰文數字 5 讀作 hâa，連讀就係哈哈哈', '因為佢哋鍾意 5 號', '代表「好傷心」', '代表「再見」'],
+                answer: '因為泰文數字 5 讀作 hâa，連讀就係哈哈哈',
+                tip: '想覆泰星搞笑 Post，打「55555 น่ารักมาก」即刻變身本地粉絲！'
+              },
+              {
+                type: 'listen_match',
+                prompt: '讚某件事或造型「超正 / 超紅 / 大爆發」，聽音揀出潮語「ปังมาก」：',
+                thai: 'ปังมาก',
+                roman: 'pang mâak',
+                meaning: '超正 / 大紅大紫',
+                options: [
+                  { thai: 'ปังมาก', roman: 'pang mâak' },
+                  { thai: 'เกรงใจ', roman: 'greeng-jai' },
+                  { thai: 'สุดยอด', roman: 'sùt-yôot' },
+                  { thai: 'จริงจัง', roman: 'jing-jang' }
+                ],
+                answer: 'ปังมาก',
+                tip: 'ปัง (pang) 原意係「砰」一聲，潮語用嚟形容造型、劇集或作品「超爆紅/超正」！'
               }
             ]
           }
@@ -2152,6 +2665,26 @@
           }
           return;
         }
+        const btBtn = e.target.closest('.bt-btn');
+        if (btBtn) {
+          const idx = parseInt(btBtn.dataset.bt, 10);
+          if (!isNaN(idx) && BLENDER_TONES[idx]) {
+            blenderT = BLENDER_TONES[idx];
+            renderPhonicsBlender();
+            speakThai(document.getElementById('blenderOutputThai').textContent, null, 0.85);
+          }
+          return;
+        }
+        const bfBtn = e.target.closest('.bf-btn');
+        if (bfBtn) {
+          const idx = parseInt(bfBtn.dataset.bf, 10);
+          if (!isNaN(idx) && BLENDER_FINALS[idx]) {
+            blenderF = BLENDER_FINALS[idx];
+            renderPhonicsBlender();
+            speakThai(document.getElementById('blenderOutputThai').textContent, null, 0.85);
+          }
+          return;
+        }
         const bvBtn = e.target.closest('.bv-btn');
         if (bvBtn) {
           const idx = parseInt(bvBtn.dataset.bv, 10);
@@ -2224,6 +2757,7 @@
     const BLENDER_CONSONANTS = [
       { ch: 'ก', rom: 'g' },
       { ch: 'ข', rom: 'kh' },
+      { ch: 'ค', rom: 'kh' },
       { ch: 'จ', rom: 'j' },
       { ch: 'ด', rom: 'd' },
       { ch: 'ต', rom: 't' },
@@ -2237,34 +2771,73 @@
     const BLENDER_VOWELS = [
       { label: '-า (aa)', pos: 'right', v: 'า', rom: 'aa' },
       { label: '-ี (ii)', pos: 'top', v: 'ี', rom: 'ii' },
+      { label: '-ิ (i)', pos: 'top', v: 'ิ', rom: 'i' },
       { label: '-ู (uu)', pos: 'bottom', v: 'ู', rom: 'uu' },
+      { label: '-ุ (u)', pos: 'bottom', v: 'ุ', rom: 'u' },
       { label: 'เ- (ee)', pos: 'left', v: 'เ', rom: 'ee' },
       { label: 'แ- (ae)', pos: 'left', v: 'แ', rom: 'ae' },
       { label: 'ไ- (ai)', pos: 'left', v: 'ไ', rom: 'ai' },
       { label: 'โ- (oo)', pos: 'left', v: 'โ', rom: 'oo' }
     ];
+    const BLENDER_TONES = [
+      { label: '無調號', mark: '' },
+      { label: '่ (เอก)', mark: '่' },
+      { label: '้ (โท)', mark: '้' }
+    ];
+    const BLENDER_FINALS = [
+      { label: '無尾音', ch: '', rom: '' },
+      { label: '-ก (-k)', ch: 'ก', rom: 'k' },
+      { label: '-ด (-t)', ch: 'ด', rom: 't' },
+      { label: '-บ (-p)', ch: 'บ', rom: 'p' },
+      { label: '-ง (-ng)', ch: 'ง', rom: 'ng' },
+      { label: '-น (-n)', ch: 'น', rom: 'n' },
+      { label: '-ม (-m)', ch: 'ม', rom: 'm' }
+    ];
     let blenderC = BLENDER_CONSONANTS[0];
     let blenderV = BLENDER_VOWELS[0];
+    let blenderT = BLENDER_TONES[0];
+    let blenderF = BLENDER_FINALS[0];
 
     function renderPhonicsBlender() {
       const cWrap = document.getElementById('blenderConsonants');
       const vWrap = document.getElementById('blenderVowels');
-      if (!cWrap || !vWrap) return;
+      const tWrap = document.getElementById('blenderTones');
+      const fWrap = document.getElementById('blenderFinals');
+      if (!cWrap || !vWrap || !tWrap || !fWrap) return;
 
       cWrap.innerHTML = BLENDER_CONSONANTS.map(item => `
-        <button type="button" data-bc="${item.ch}" class="bc-btn px-2.5 py-1.5 rounded-xl text-sm font-bold thai-font transition ${item.ch === blenderC.ch ? 'bg-amber-400 text-slate-900 shadow' : 'bg-white/20 hover:bg-white/30 text-white'}">
+        <button type="button" data-bc="${item.ch}" class="bc-btn px-2 py-1 rounded-xl text-sm font-bold thai-font transition ${item.ch === blenderC.ch ? 'bg-amber-400 text-slate-900 shadow' : 'bg-white/20 hover:bg-white/30 text-white'}">
           ${item.ch} <span class="text-[10px] font-sans opacity-80">${item.rom}</span>
         </button>
       `).join('');
 
       vWrap.innerHTML = BLENDER_VOWELS.map((item, idx) => `
-        <button type="button" data-bv="${idx}" class="bv-btn px-2.5 py-1.5 rounded-xl text-xs font-bold thai-font transition ${item.label === blenderV.label ? 'bg-amber-400 text-slate-900 shadow' : 'bg-white/20 hover:bg-white/30 text-white'}">
+        <button type="button" data-bv="${idx}" class="bv-btn px-2 py-1 rounded-xl text-xs font-bold thai-font transition ${item.label === blenderV.label ? 'bg-amber-400 text-slate-900 shadow' : 'bg-white/20 hover:bg-white/30 text-white'}">
           ${item.label}
         </button>
       `).join('');
 
-      const thaiSyllable = blenderV.pos === 'left' ? (blenderV.v + blenderC.ch) : (blenderC.ch + blenderV.v);
-      const romanSyllable = blenderC.rom + blenderV.rom;
+      tWrap.innerHTML = BLENDER_TONES.map((item, idx) => `
+        <button type="button" data-bt="${idx}" class="bt-btn px-2 py-1 rounded-xl text-[11px] font-bold thai-font transition ${item.label === blenderT.label ? 'bg-amber-400 text-slate-900 shadow' : 'bg-white/20 hover:bg-white/30 text-white'}">
+          ${item.label}
+        </button>
+      `).join('');
+
+      fWrap.innerHTML = BLENDER_FINALS.map((item, idx) => `
+        <button type="button" data-bf="${idx}" class="bf-btn px-2 py-1 rounded-xl text-[11px] font-bold thai-font transition ${item.label === blenderF.label ? 'bg-emerald-300 text-slate-900 shadow' : 'bg-white/20 hover:bg-white/30 text-white'}">
+          ${item.label}
+        </button>
+      `).join('');
+
+      let thaiSyllable = '';
+      if (blenderV.pos === 'left') {
+        thaiSyllable = blenderV.v + blenderC.ch + blenderT.mark + blenderF.ch;
+      } else if (blenderV.pos === 'top' || blenderV.pos === 'bottom') {
+        thaiSyllable = blenderC.ch + blenderV.v + blenderT.mark + blenderF.ch;
+      } else {
+        thaiSyllable = blenderC.ch + blenderT.mark + blenderV.v + blenderF.ch;
+      }
+      const romanSyllable = blenderC.rom + blenderV.rom + blenderF.rom;
       document.getElementById('blenderOutputThai').textContent = thaiSyllable;
       document.getElementById('blenderOutputRoman').textContent = romanSyllable;
     }
